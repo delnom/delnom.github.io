@@ -1,0 +1,266 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko"  xml:lang="ko">
+
+<head>
+	<title>DELNOM - Web Designer Portfolio Site -</title>
+	<meta name="keywords" Content="Web Design Portfolio DELNOM Photoshop 웹디자인 웹디자이너 델놈 포트폴리오" />
+	<meta name="description" Content="웹디자이너 델놈의 포트폴리오 사이트. Web designer DELNOM's Portfolio Site" />
+	<meta http-equiv="Content-Type" Content="text/html; charset=utf-8" />
+	<link rel="stylesheet" type="text/css" href="style/css_common.css" title="style" />
+	<link rel="stylesheet" type="text/css" href="style/css_main.css" title="style" />
+	<link href='http://fonts.googleapis.com/css?family=Roboto:500,900,100,300,700,400' rel='stylesheet' type='text/css'>
+	<link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+	<link rel="icon" href="img/favicon.ico" type="image/x-icon">
+	<!--[if lt IE 9]>
+		<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+	<![endif]-->
+
+	<script src="js/jquery-1.11.2.min.js"></script>
+	<!-- <script src="js/jquery.lazyload.min.js"></script> -->
+	<script type="text/javascript">
+	<!--
+	var agent = navigator.userAgent.toLowerCase();
+	if(agent.match(/iphone/)!=null||agent.match(/ipod/)||agent.match(/ipad/)!=null){
+		document.write('<meta name="viewport" content="user-scalable=no; initial-scale=0.5, maximum-scale=0.5, minimum-scale=0.5, width=device-width;"/>');
+	} else {
+		document.write('<meta name="viewport" content="width=device-width, initial-scale=0.75, maximum-scale=0.75, minimum-scale=0.75, user-scalable=1, target-densitydpi=device-dpi"/>');
+	}
+	-->
+	</script>
+	<script type="text/javascript">
+	$j=jQuery.noConflict();
+	$j(document).ready(function($) {
+		var nav = $j('#header');
+	  		$j(window).scroll(function () {
+			if ($j(this).scrollTop() > 250) {
+				nav.addClass("fixHeader");
+	       	} else {
+	          		nav.removeClass("fixHeader");
+	   	   	}
+	    });
+		$(function() {
+			$('a[href*=#]:not([href=#])').click(function() {
+			if (location.pathname.replace(/^\//,'') == this.pathname.replace(/^\//,'') && location.hostname == this.hostname) {
+			var target = $(this.hash);
+			target = target.length ? target : $('[name=' + this.hash.slice(1) +']');
+			if (target.length) {
+			$('html,body').animate({
+				scrollTop: target.offset().top
+			}, 1000);
+			return false;
+			}
+		}
+	  });
+	});
+	});
+	</script>
+	<script src="js/portfolio.js"></script>
+</head>
+
+<body>
+	<div id="header">
+		<div class="nav">
+			<a href="index.html" class="logo"></a>
+			<div class="menus">
+				<a href="#link_about">ABOUT</a>
+				<a href="#link_portfolio">PORTFOLIO</a>
+				<a href="#">BLOG</a>
+			</div>
+		</div>
+	</div>
+	<div class="content">
+		<!-- ABOUT -->
+		<div class="about">
+			<div class="aboutFace" id="link_about"></div>
+			<div class="aboutContent">
+				<div class="title">ABOUT</div>
+				<div class="about_text">
+					Welcome to my personal portfolio website. My pseudo is DELNOM, I work in design agencies for several years now as a web designer and my skills cover various ranges of design and user interface.
+					These days I learn HTML coding and CSS, it is a real FUN studying ! You can see some of my works here. If you want to contact me, please mail at <a href="#">lde1234@gmail.com</a>.
+				</div>
+				<div class="aboutItem nick">
+					<div class="title_s">Nickname</div>
+					<p>DELNOM</p>
+				</div>
+				<div class="aboutItem skill">
+					<div class="title_s">Skill</div>
+					<ul class="skill_list">
+						<li class="skill_1">Photoshop</li>
+						<li class="skill_2">Illustrator</li>
+						<li class="skill_3">Flash</li>
+						<li class="skill_4">HTML5</li>
+						<li class="skill_5">CSS3</li>
+					</ul>
+				</div>
+				<div class="aboutItem Nation">
+					<div class="title_s">Nation</div>
+					<p>South Korea</p>
+				</div>
+				<div class="aboutDELNOM"></div>
+			</div>
+		</div>
+		<div class="clr"></div>
+		<!-- Portfolio -->
+		<div class="portfolio">
+			<div class="title" id="link_portfolio">PORTFOLIO</div>
+			<input id="filter_all" name="filterMenu" type="radio" class="ui_filter_selector all" checked="checked" />
+			<label for="filter_all" class="ui_filter_label all">ALL</label>
+			<input id="filter_web" name="filterMenu" type="radio" class="ui_filter_selector web" />
+			<label for="filter_web" class="ui_filter_label web">WEB</label>
+			<input id="filter_event" name="filterMenu" type="radio" class="ui_filter_selector event" />
+			<label for="filter_event" class="ui_filter_label event">EVENT</label>
+			<input id="filter_graphic" name="filterMenu" type="radio" class="ui_filter_selector graphic" />
+			<label for="filter_graphic" class="ui_filter_label graphic">GRAPHIC</label>
+			<input id="filter_etc" name="filterMenu" type="radio" class="ui_filter_selector etc" />
+			<label for="filter_etc" class="ui_filter_label etc">ETC</label>
+			<input class="tgl" id="toggleLight" type="checkbox" />
+  			<label class="tgl_btn" for="toggleLight">On/Off</label>
+			<input id="textview_img" name="textviewMenu" type="radio" class="ui_textview_selector img" checked="checked">
+			<label for="textview_img" class="ui_textview_label img">Image View</label>
+			<input id="textview_both" name="textviewMenu" type="radio" class="ui_textview_selector both">
+			<label for="textview_both" class="ui_textview_label both">Image&Text View</label>
+			<input id="textview_text" name="textviewMenu" type="radio" class="ui_textview_selector text">
+			<label for="textview_text" class="ui_textview_label text">Text View</label>
+			<div class="clr"></div>
+			<ul class="portfolio_list">
+				<li class="pf_event" id="pf_Beatpop">
+					<a href="#" class="link_img" data-portfolio="pf_Beatpop"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Beatpop">KIA The Power of Surprise</a>
+				</li>
+				<li class="pf_web" id="pf_PYL">
+					<a href="#" class="link_img" data-portfolio="pf_PYL"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_PYL">Hyundai PYL</a>
+				</li>
+				<li class="pf_event" id="pf_Hombot">
+					<a href="#" class="link_img" data-portfolio="pf_Hombot"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Hombot">HomBot</a>
+				</li>
+				<li class="pf_web" id="pf_Vu">
+					<a href="#" class="link_img" data-portfolio="pf_Vu"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Vu">LG Optimus Vu:</a>
+				</li>
+				<li class="pf_web" id="pf_OLED">
+					<a href="#" class="link_img" data-portfolio="pf_OLED"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_OLED">LG OLED TV</a>
+				</li>
+				<li class="pf_web" id="pf_Santafe">
+					<a href="#" class="link_img" data-portfolio="pf_Santafe"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Santafe">Hyundai Santafe</a>
+				</li>
+				<li class="pf_web" id="pf_Veloster">
+					<a href="#" class="link_img" data-portfolio="pf_Veloster"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Veloster">Hyundai Veloster Turbo</a>
+				</li>
+				<li class="pf_web" id="pf_Kolon_sport">
+					<a href="#" class="link_img" data-portfolio="pf_Kolon_sport"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Kolon_sport">Kolon Sport</a>
+				</li>
+				<li class="pf_graphic" id="pf_LG_mobile">
+					<a href="#" class="link_img" data-portfolio="pf_LG_mobile"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_LG_mobile">LG mobile Features</a>
+				</li>
+				<li class="pf_event" id="pf_Countdown">
+					<a href="#" class="link_img" data-portfolio="pf_Countdown"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Countdown">2011 HappyNewYear Campaign</a>
+				</li>
+				<li class="pf_web" id="pf_i30">
+					<a href="#" class="link_img" data-portfolio="pf_i30"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_i30">Hyundai i30</a>
+				</li>
+				<li class="pf_web" id="pf_Raume">
+					<a href="#" class="link_img" data-portfolio="pf_Raume"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Raume">Raume</a>
+				</li>
+				<li class="pf_web" id="pf_Rio_grand">
+					<a href="#" class="link_img" data-portfolio="pf_Rio_grand"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Rio_grand">KIA Rio Microsite - Global</a>
+				</li>
+				<li class="pf_event" id="pf_Rio_SavetheDay">
+					<a href="#" class="link_img" data-portfolio="pf_Rio_SavetheDay"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Rio_SavetheDay">KIA Rio Facebook Campaign</a>
+				</li>
+				<li class="pf_web" id="pf_Rio_teaser">
+					<a href="#" class="link_img" data-portfolio="pf_Rio_teaser"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Rio_teaser">KIA Rio Microsite - Teaser</a>
+				</li>
+				<li class="pf_web" id="pf_Sonata_hybrid">
+					<a href="#" class="link_img" data-portfolio="pf_Sonata_hybrid"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Sonata_hybrid">Hyundai Sonata Hybrid</a>
+				</li>
+				<li class="pf_web" id="pf_Kia_soul">
+					<a href="#" class="link_img" data-portfolio="pf_Kia_soul"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Kia_soul">KIA Soul</a>
+				</li>
+				<li class="pf_event" id="pf_Picanto">
+					<a href="#" class="link_img" data-portfolio="pf_Picanto"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Picanto">KIA Picanto Facebook Campaign</a>
+				</li>
+				<li class="pf_web" id="pf_Optimus_black">
+					<a href="#" class="link_img" data-portfolio="pf_Optimus_black"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Optimus_black">LG Optimus Black</a>
+				</li>
+				<li class="pf_web" id="pf_Optimus_2X">
+					<a href="#" class="link_img" data-portfolio="pf_Optimus_2X"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Optimus_2X">LG Optimus 2X</a>
+				</li>
+				<li class="pf_web" id="pf_Accent">
+					<a href="#" class="link_img" data-portfolio="pf_Accent"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Accent">Hyundai Accent</a>
+				</li>
+				<li class="pf_web" id="pf_Avante_mobile">
+					<a href="#" class="link_img" data-portfolio="pf_Avante_mobile"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Avante_mobile">Hyundai Avante Mobile</a>
+				</li>
+				<li class="pf_web" id="pf_PR_jungle">
+					<a href="#" class="link_img" data-portfolio="pf_PR_jungle"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_PR_jungle">PowerRanger Jungle-Force</a>
+				</li>
+				<li class="pf_event" id="pf_Shouting_korea">
+					<a href="#" class="link_img" data-portfolio="pf_Shouting_korea"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Shouting_korea">Shouting Korea</a>
+				</li>
+				<li class="pf_graphic" id="pf_Samsung_PCI">
+					<a href="#" class="link_img" data-portfolio="pf_Samsung_PCI"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Samsung_PCI">PowerRanger Jungle-Force</a>
+				</li>
+				<li class="pf_web" id="pf_Kamen_Kiva">
+					<a href="#" class="link_img" data-portfolio="pf_Kamen_Kiva"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Kamen_Kiva">KamenRider Kiva</a>
+				</li>
+				<li class="pf_web" id="pf_Bluedrive">
+					<a href="#" class="link_img" data-portfolio="pf_Bluedrive"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Bluedrive">Hyundai BlueDrive</a>
+				</li>
+				<li class="pf_web" id="pf_SonataYF">
+					<a href="#" class="link_img" data-portfolio="pf_SonataYF"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_SonataYF">Hyundai Sonata YF</a>
+				</li>
+				<li class="pf_web" id="pf_PR_engine">
+					<a href="#" class="link_img" data-portfolio="pf_PR_engine"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_PR_engine">PowerRanger Engine-Force</a>
+				</li>
+				<li class="pf_web" id="pf_Metacon">
+					<a href="#" class="link_img" data-portfolio="pf_Metacon"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Metacon">Binggrae Metacone</a>
+				</li>
+				<li class="pf_web" id="pf_Kamen_Deno">
+					<a href="#" class="link_img" data-portfolio="pf_Kamen_Deno"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Kamen_Deno">KamenRider Den-O</a>
+				</li>
+				<li class="pf_web" id="pf_Crystal_air">
+					<a href="#" class="link_img" data-portfolio="pf_Crystal_air"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_Crystal_air">Samsung Crystal Air-conditioner</a>
+				</li>
+				<li class="pf_web" id="pf_PR_wildspirit">
+					<a href="#" class="link_img" data-portfolio="pf_PR_wildspirit"></a>
+					<a href="#" class="link_txt" data-portfolio="pf_PR_wildspirit">PowerRanger Wild-Spirit</a>
+				</li>
+			</ul>
+			<div class="space"></div>
+		</div>
+	</div>
+	<div class="footer">Copyright © 2015 DELNOM. All rights reserved.</div>
+</body>
+
+</html>

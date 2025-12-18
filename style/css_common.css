@@ -1,0 +1,68 @@
+@charset "utf-8";
+
+* { padding:0; margin:0;}
+
+*, *:after, *:before {
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+html,body { width: 100%; height: 100%; }
+img,fieldset,iframe,button {border: 0 none;}
+ul,li{ list-style: none;}
+/* button,label {cursor: pointer; overflow:visible;} */
+textarea {overflow: auto; vertical-align: middle;}
+em,address{font-style: normal}
+table { width: 100%;}
+td, th { padding:0}
+.hidden, legend { display: none;}
+map, area { border: 0px; }
+area:focus { border: 0px; }
+a, a:hover, a:visited, a:active {text-decoration:none;}
+em,address{font-style: normal;}
+
+body { background: #262626; text-align:center; font-family: 'Roboto', sans-serif; font-size:1em; color: #afafaf; }
+
+#header { width: 100%; }
+
+.nav { width: 640px; margin: 0 auto; background: #262626; border-bottom: 1px solid #3c3c3c; padding-right: 20px; }
+.nav .logo { display: block; width: 128px; height: 128px; margin: 40px auto; background: url('../img/logo.png') no-repeat; }
+.nav .logo:hover { background: url('../img/logo_o.png');  }
+.menus { width: 100%; height: 80px; }
+.menus a {
+	display: inline-block; 
+	height: 40px; margin-left: 30px;
+	color: #fff; font-weight: 700; font-size: 1em; line-height: 45px;
+}
+.menus a:first-child { margin-left: 0px; }
+.menus a:hover { border-bottom:3px solid #fff; }
+
+.fixHeader { position: fixed; top: 0px; z-index: 1000; }
+.fixHeader .nav { height: 100px; }
+.fixHeader .nav .logo { float: left; width: 64px; height: 64px; background-size: 100%; margin-top: 18px; margin-left: 18px;}
+.fixHeader .nav .menus { width: auto; margin-top: 30px; float: right; }
+.fixHeader .nav .menus a { display: block; float: left; }
+.fixHeader + .content { margin-top: 450px;}
+
+
+.content { width: 640px; margin: 100px auto; }
+
+.lazy {display: none;}
+
+
+
+@media screen and (min-width:1000px) and (max-width:1350px) {
+
+.nav { width: 960px; }
+.content { width: 960px;}
+
+}
+
+
+@media screen and (min-width:1351px) {
+
+.nav { width: 1280px; }
+.content { width: 1280px; }
+
+}

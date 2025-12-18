@@ -1,0 +1,610 @@
+
+
+
+
+/*About*/
+.about { width: 600px; margin: 0 auto;}
+.aboutFace { margin: 0 auto 50px auto; width: 600px; height: 609px; background: url('../img/about.jpg') no-repeat; }
+.title { display: block; font-size: 2em; color: #3c9ac8; font-weight: 900; letter-spacing: 0.5em; margin-bottom: 40px;}
+.about_text { font-size : 1em; line-height: 1.4em; letter-spacing: 0.05em; font-weight: 300; margin-bottom: 50px;}
+.about_text a { display: inline; color: #ead353; text-decoration: underline; }
+
+.aboutItem { float: left; margin-right: 45px; text-align: left; }
+.aboutItem.Nation { margin-right: 0; }
+.aboutItem .title_s { font-size: 0.7em !important; font-weight: 500; color: #777; letter-spacing: 0.07em; }
+.aboutItem p { font-size: 2em; font-weight: 100; color: #fff; letter-spacing: 0.05em; line-height: 1.7em;  }
+.skill_list { text-indent: -9000px; margin-top: 12px; }
+.skill_list li { height: 29px; width: 30px; float: left; margin-right: 10px ;}
+.skill_list .skill_4, .skill_list .skill_5 { width: 20px; }
+.skill_list .skill_1 { background: url('../img/icon_ps.png'); }
+.skill_list .skill_2 { background: url('../img/icon_illust.png'); }
+.skill_list .skill_3 { background: url('../img/icon_flash.png'); }
+.skill_list .skill_4 { background: url('../img/icon_html5.png'); }
+.skill_list .skill_5 { background: url('../img/icon_css3.png'); }
+.aboutDELNOM { float: left; width: 600px; height: 292px; background: url('../img/about_delnom.png') no-repeat; margin: 40px 0 100px 0; }
+
+.portfolio { width: 100%; margin-top: 60px; }
+
+
+.portfolio label { float:left; text-indent: -9000px; cursor: pointer; margin-top: 24px;}
+/*margin-right: 24px;*/
+
+/*Filter*/
+.ui_filter_label { height: 67px; margin-left: -10px; }
+
+.ui_filter_label.all { width: 106px; background: url('../img/filter_all.png') no-repeat top; margin-left: 21px !important; }
+.ui_filter_label.web { width: 114px; background: url('../img/filter_web.png') no-repeat top; }
+.ui_filter_label.event { width: 137px; background: url('../img/filter_event.png') no-repeat top; }
+.ui_filter_label.graphic { width: 163px; background: url('../img/filter_graphic.png') no-repeat top; }
+.ui_filter_label.etc { width: 109px; background: url('../img/filter_etc.png') no-repeat top; margin-right: 30px; }
+
+.ui_filter_label:hover { background-position: 0px -67px ; }
+
+.ui_filter_selector.all:checked ~ label.ui_filter_label.all,
+.ui_filter_selector.web:checked ~ label.ui_filter_label.web,
+.ui_filter_selector.event:checked ~ label.ui_filter_label.event,
+.ui_filter_selector.graphic:checked ~ label.ui_filter_label.graphic,
+.ui_filter_selector.etc:checked ~ label.ui_filter_label.etc
+{
+	background-position: 0px -135px ;
+}
+.ui_filter_selector { display: none; }
+
+
+.ui_filter_selector.all:checked ~ .portfolio_list li { transform: scale(1,1); }
+
+.ui_filter_selector.web:checked ~ .portfolio_list li:not(.pf_web),
+.ui_filter_selector.event:checked ~ .portfolio_list li:not(.pf_event),
+.ui_filter_selector.graphic:checked ~ .portfolio_list li:not(.pf_graphic),
+.ui_filter_selector.etc:checked ~ .portfolio_list li:not(.pf_etc)
+{
+	margin: 0; width: 0; opacity: 0;
+	transform: scale(0,0);
+}
+
+/*Toggle*/
+.tgl { display: none; }
+.tgl_btn { display: block; width: 122px; height: 61px;
+	background: url('../img/toggle_bg.png') no-repeat;
+	position: relative;	cursor: pointer; margin-right: 12px; margin-left: 145px;}
+.tgl_btn:before {
+	content: '';
+	background: url('../img/toggle_btn.png') no-repeat;
+	position: absolute;	top: 0;	left: 0;
+	width: 70px; height: 64px;
+	-webkit-transition: all .2s ease;
+	-moz-transition: all .2s ease;
+	-o-transition: all .2s ease;
+	transition: all .2s ease;
+}
+.tgl_btn:after {
+	content: '';
+	background: url('../img/toggle_light.png') no-repeat;
+	position: absolute;	top: 12px; left: 15px;
+	width: 40px; height: 40px;
+	opacity: 0;
+	-webkit-transition: all .2s ease;
+	-moz-transition: all .2s ease;
+	-o-transition: all .2s ease;
+	transition: all .2s ease;
+}
+.tgl:checked + .tgl_btn:before { left: 51px; }
+.tgl:checked + .tgl_btn:after {	left: 66px;	opacity: 1; }
+
+.tgl:checked ~ .portfolio_list .link_img { opacity: 1; }
+
+/*Textview*/
+.ui_textview_label { width: 60px; height: 64px; margin-left: 8px; }
+
+.ui_textview_label.img { background: url('../img/sort_1.png') no-repeat top; }
+.ui_textview_label.both { background: url('../img/sort_2.png') no-repeat top; }
+.ui_textview_label.text { background: url('../img/sort_3.png') no-repeat top; }
+
+.ui_textview_label:hover { background-position: 0px -64px; }
+
+.ui_textview_selector.img:checked ~ label.ui_textview_label.img,
+.ui_textview_selector.both:checked ~ label.ui_textview_label.both,
+.ui_textview_selector.text:checked ~ label.ui_textview_label.text
+{
+	background-position: 0px -128px ;
+}
+
+.ui_textview_selector { display: none; }
+
+.ui_textview_selector.both:checked ~ .portfolio_list li { margin-bottom: 110px; }
+.ui_textview_selector.both:checked ~ .portfolio_list .link_txt { opacity: 1; }
+.ui_textview_selector.text:checked ~ .portfolio_list li
+{
+	height:0px;
+	-webkit-transition: height 0s ease;
+	-moz-transition: height 0s ease;
+	-o-transition: height 0s ease;
+	transition: height 0s ease;
+}
+.ui_textview_selector.text:checked ~ .portfolio_list li:before { display: none; }
+.ui_textview_selector.text:checked ~ .portfolio_list .link_img { display: none; }
+.ui_textview_selector.text:checked ~ .portfolio_list .link_txt
+{ 
+	opacity: 1; margin-top: 30px; font-weight: 700;
+}
+
+
+.clr { clear: both; width: 100%; height: 60px;}
+
+.portfolio_list li {
+	float: left; position: relative;
+	width: 270px;
+	height: 270px;
+	margin: 14px 25px 48px 25px;
+	border-radius: 135px;
+	-webkit-transition: all 0.3s ease;
+	-moz-transition: all 0.3s ease;
+	-o-transition: all 0.3s ease;
+	transition: all 0.3s ease;
+}
+.portfolio_list li:before {
+	content: '';
+	background: url('../img/pf/pf_frame.png') no-repeat top center;
+	width: 298px; height: 312px;
+	position: absolute; left: -14px; top: -14px;
+}
+
+.portfolio_list .link_img {
+	display: block; width: 298px; height: 312px;
+	position: absolute; top: -14px; left: -14px;
+	opacity: 0;
+	-webkit-transition: opacity .1s ease;
+	-moz-transition: opacity .1s ease;
+	-o-transition: opacity .1s ease;
+	transition: opacity .1s ease;
+}
+.portfolio_list .link_img:hover {
+	opacity: 1;
+}
+
+.portfolio_list .link_txt {
+	display: block;
+	margin-top: 310px; opacity: 0;
+	font-size: 18px; font-weight: 100; color: #ccc; letter-spacing: 0.5px; 
+	-webkit-transition: all .1s ease;
+	-moz-transition: all .1s ease;
+	-o-transition: all .1s ease;
+	transition: all .1s ease;
+}
+
+#pf_Beatpop			{ background: url('../img/pf/beatpop.jpg'); }
+#pf_PYL				{ background: url('../img/pf/pyl.jpg'); }
+#pf_Hombot			{ background: url('../img/pf/hombot.jpg'); }
+#pf_Vu				{ background: url('../img/pf/vu.jpg'); }
+#pf_OLED			{ background: url('../img/pf/oled.jpg'); }
+#pf_Santafe			{ background: url('../img/pf/santafe.jpg'); }
+#pf_Veloster		{ background: url('../img/pf/veloster.jpg'); }
+#pf_Kolon_sport		{ background: url('../img/pf/kolon_sport.jpg'); }
+#pf_LG_mobile		{ background: url('../img/pf/lg_mobile.jpg'); }
+#pf_Countdown		{ background: url('../img/pf/countdown.jpg'); }
+#pf_i30				{ background: url('../img/pf/i30.jpg'); }
+#pf_Raume			{ background: url('../img/pf/raume.jpg'); }
+#pf_Rio_grand		{ background: url('../img/pf/rio_grand.jpg'); }
+#pf_Rio_SavetheDay	{ background: url('../img/pf/rio_savetheday.jpg'); }
+#pf_Rio_teaser		{ background: url('../img/pf/rio_teaser.jpg'); }
+#pf_Sonata_hybrid	{ background: url('../img/pf/sonata_hybrid.jpg'); }
+#pf_Kia_soul		{ background: url('../img/pf/soul.jpg'); }
+#pf_Picanto			{ background: url('../img/pf/picanto.jpg'); }
+#pf_Optimus_black	{ background: url('../img/pf/optimus_black.jpg'); }
+#pf_Optimus_2X		{ background: url('../img/pf/optimus_2x.jpg'); }
+#pf_Accent			{ background: url('../img/pf/accent.jpg'); }
+#pf_Avante_mobile	{ background: url('../img/pf/avante_mobile.jpg'); }
+#pf_PR_jungle		{ background: url('../img/pf/pr_jungle.jpg'); }
+#pf_Shouting_korea	{ background: url('../img/pf/shouting.jpg'); }
+#pf_Samsung_PCI		{ background: url('../img/pf/samsung_pci.jpg'); }
+#pf_Kamen_Kiva		{ background: url('../img/pf/kamen_kiva.jpg'); }
+#pf_Bluedrive		{ background: url('../img/pf/bluedrive.jpg'); }
+#pf_SonataYF		{ background: url('../img/pf/sonata_yf.jpg'); }
+#pf_PR_engine		{ background: url('../img/pf/pr_engine.jpg'); }
+#pf_Metacon			{ background: url('../img/pf/metacon.jpg'); }
+#pf_Kamen_Deno		{ background: url('../img/pf/kamen_deno.jpg'); }
+#pf_Crystal_air		{ background: url('../img/pf/crystal_air.jpg'); }
+#pf_PR_wildspirit	{ background: url('../img/pf/pr_wildspirit.jpg'); }
+
+#pf_Beatpop			.link_img { background: url('../img/pf/beatpop_o.png'); }
+#pf_PYL				.link_img { background: url('../img/pf/pyl_o.png'); }
+#pf_Hombot			.link_img { background: url('../img/pf/hombot_o.png'); }
+#pf_Vu				.link_img { background: url('../img/pf/vu_o.png'); }
+#pf_OLED			.link_img { background: url('../img/pf/oled_o.png'); }
+#pf_Santafe			.link_img { background: url('../img/pf/santafe_o.png'); }
+#pf_Veloster		.link_img { background: url('../img/pf/veloster_o.png'); }
+#pf_Kolon_sport		.link_img { background: url('../img/pf/kolon_sport_o.png'); }
+#pf_LG_mobile		.link_img { background: url('../img/pf/lg_mobile_o.png'); }
+#pf_Countdown		.link_img { background: url('../img/pf/countdown_o.png'); }
+#pf_i30				.link_img { background: url('../img/pf/i30_o.png'); }
+#pf_Raume			.link_img { background: url('../img/pf/raume_o.png'); }
+#pf_Rio_grand		.link_img { background: url('../img/pf/rio_grand_o.png'); }
+#pf_Rio_SavetheDay	.link_img { background: url('../img/pf/rio_savetheday_o.png'); }
+#pf_Rio_teaser		.link_img { background: url('../img/pf/rio_teaser_o.png'); }
+#pf_Sonata_hybrid	.link_img { background: url('../img/pf/sonata_hybrid_o.png'); }
+#pf_Kia_soul		.link_img { background: url('../img/pf/soul_o.png'); }
+#pf_Picanto			.link_img { background: url('../img/pf/picanto_o.png'); }
+#pf_Optimus_black	.link_img { background: url('../img/pf/optimus_black_o.png'); }
+#pf_Optimus_2X		.link_img { background: url('../img/pf/optimus_2x_o.png'); }
+#pf_Accent			.link_img { background: url('../img/pf/accent_o.png'); }
+#pf_Avante_mobile	.link_img { background: url('../img/pf/avante_mobile_o.png'); }
+#pf_PR_jungle		.link_img { background: url('../img/pf/pr_jungle_o.png'); }
+#pf_Shouting_korea	.link_img { background: url('../img/pf/shouting_o.png'); }
+#pf_Samsung_PCI		.link_img { background: url('../img/pf/samsung_pci_o.png'); }
+#pf_Kamen_Kiva		.link_img { background: url('../img/pf/kamen_kiva_o.png'); }
+#pf_Bluedrive		.link_img { background: url('../img/pf/bluedrive_o.png'); }
+#pf_SonataYF		.link_img { background: url('../img/pf/sonata_yf_o.png'); }
+#pf_PR_engine		.link_img { background: url('../img/pf/pr_engine_o.png'); }
+#pf_Metacon			.link_img { background: url('../img/pf/metacon_o.png'); }
+#pf_Kamen_Deno		.link_img { background: url('../img/pf/kamen_deno_o.png'); }
+#pf_Crystal_air		.link_img { background: url('../img/pf/crystal_air_o.png'); }
+#pf_PR_wildspirit	.link_img { background: url('../img/pf/pr_wildspirit_o.png'); }
+
+
+.space { clear:both; width: 100%; height: 200px;}
+
+/* Portfolio Modal */
+.portfolio_modal {
+	position: fixed;
+	top: 0; left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 9999;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.portfolio_modal.active {
+	opacity: 1;
+	visibility: visible;
+}
+
+.modal_overlay {
+	position: fixed;
+	top: 0; left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.9);
+	z-index: 1;
+}
+
+.modal_container {
+	position: fixed;
+	top: 0; left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+}
+
+/* 고정 헤더 */
+.modal_header {
+	position: relative;
+	background: #1a1a1a;
+	padding: 30px 40px;
+	border-bottom: 1px solid #333;
+	flex-shrink: 0;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.modal_title {
+	font-size: 1.5em;
+	font-weight: 700;
+	color: #fff;
+	letter-spacing: 0.05em;
+	margin: 0;
+}
+
+/* 스크롤 가능한 컨텐츠 */
+.modal_content {
+	flex: 1;
+	overflow-y: auto;
+	background: #262626;
+	padding: 60px 80px;
+}
+
+.portfolio_modal.full .modal_content {
+	padding: 60px 40px;
+}
+
+/* 스크롤바 스타일 */
+.modal_content::-webkit-scrollbar {
+	width: 12px;
+}
+
+.modal_content::-webkit-scrollbar-track {
+	background: #1a1a1a;
+	border-radius: 6px;
+}
+
+.modal_content::-webkit-scrollbar-thumb {
+	background: #666;
+	border-radius: 6px;
+	transition: background 0.3s ease;
+}
+
+.modal_content::-webkit-scrollbar-thumb:hover {
+	background: #666;
+}
+
+.modal_content::-webkit-scrollbar-button {
+	display: none;
+}
+
+/* Firefox 스크롤바 스타일 */
+.modal_content {
+	scrollbar-width: thin;
+	scrollbar-color: #666 #1a1a1a;
+}
+
+.modal_close {
+	width: 40px;
+	height: 40px;
+	background: #3c9ac8;
+	border: none;
+	border-radius: 50%;
+	color: #fff;
+	font-size: 1.5em;
+	line-height: 1;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	flex-shrink: 0;
+}
+
+.modal_close:hover {
+	background: #ead353;
+	transform: rotate(90deg);
+}
+
+/* Portfolio Content Styles */
+.pf_main_image {
+	margin-bottom: 120px;
+	text-align: center;
+}
+
+.pf_main_image img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 4px;
+}
+
+/* Main design with monitor frame */
+.pf_main_image .main {
+	width: 100%;
+	max-width: 1284px;
+	margin: 0 auto;
+	margin-bottom: 10%;
+	border: 2px solid #181818;
+	border-radius: 0.5%;
+	background-color: #181818;
+}
+
+.pf_main_image .main img {
+	width: 100%;
+	margin-bottom: -100px;
+}
+
+.pf_main_image .main:after {
+	display: block;
+	content: "";
+	background: url('../img/monitor_bottom.png') no-repeat top center;
+	background-size: 100%;
+	position: relative;
+	top: 100px;
+	width: 100%;
+	height: 100px;
+}
+
+/* Full width style for main image */
+.portfolio_modal.full .pf_main_image .main {
+	max-width: 100%;
+}
+
+/* Portfolio Header */
+.pf_header {
+	margin-bottom: 40px;
+	text-align: center;
+}
+
+.pf_title {
+	font-size: 5em;
+	font-weight: 700;
+	color: #fff;
+	margin-bottom: 15px;
+}
+
+.pf_subtitle {
+	font-size: 2em;
+	font-weight: 200;
+	color: #fff;
+}
+
+/* Portfolio Meta */
+.pf_meta {
+	margin: 60px auto 120px;
+	font-weight: 100;
+	text-align: center;
+}
+
+.pf_meta .meta_list {
+	display: inline-block;
+	text-align: left;
+	font-weight: 300;
+	list-style: none;
+	padding: 0;
+}
+
+.pf_meta .meta_list li {
+	margin-bottom: 10px;
+	font-size: 0.8em;
+	color: #999;
+	display: flex;
+	gap: 20px;
+}
+
+.meta_label {
+	width: 100px;
+	color: #999;
+	font-weight: 300;
+}
+
+.meta_value {
+	color: #fff;
+	font-weight: 300;
+}
+
+/* Portfolio Section */
+.pf_section {
+	margin-bottom: 120px;
+}
+
+.section_heading {
+	font-size: 1.8em;
+	font-weight: 700;
+	color: #fff;
+	letter-spacing: 0.05em;
+	margin-bottom: 30px;
+	text-align: center;
+}
+
+.section_images {
+	margin-top: 3%;
+	margin-bottom: 5%;
+}
+
+/* Default: 1 column (full width) */
+.section_images.col-1 {
+	display: flex;
+	flex-direction: column;
+	gap: 3%;
+}
+
+.section_images.col-1 .image_item {
+	width: 100%;
+}
+
+/* 2 columns */
+.section_images.col-2 {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 2%;
+}
+
+.section_images.col-2 .image_item {
+	width: 100%;
+}
+
+/* 3 columns */
+.section_images.col-3 {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2%;
+}
+
+.section_images.col-3 .image_item {
+	width: 100%;
+}
+
+.section_images .image_item {
+	overflow: hidden;
+}
+
+.section_images .image_item img {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+
+body.modal_open {
+	overflow: hidden;
+}
+
+@media screen and (max-width: 768px) {
+	.modal_header {
+		padding: 20px;
+	}
+
+	.modal_title {
+		font-size: 1em;
+	}
+
+	.modal_close {
+		width: 30px;
+		height: 30px;
+		font-size: 1.2em;
+	}
+
+	.modal_content {
+		padding: 40px 20px;
+	}
+
+	.portfolio_modal.full .modal_content {
+		padding: 40px 10px;
+	}
+
+	.pf_title {
+		font-size: 2em;
+	}
+
+	.pf_subtitle {
+		font-size: 1em;
+	}
+
+	.pf_meta .meta_list li {
+		font-size: 0.7em;
+	}
+
+	/* Mobile: all columns become 1 column */
+	.section_images.col-1,
+	.section_images.col-2,
+	.section_images.col-3 {
+		display: flex;
+		flex-direction: column;
+		gap: 3%;
+	}
+
+	.section_images .image_item {
+		width: 100%;
+	}
+}
+
+
+
+
+
+@media screen and (min-width:1000px) and (max-width:1350px) {
+
+.ui_filter_label.all { margin-left: 0 !important;; }
+.tgl_btn { margin-left: 0;}
+
+}
+
+
+@media screen and (min-width:1351px) {
+
+.about { width: 100%; }
+
+.aboutFace { margin-left: 0; margin-right: 70px; }
+.aboutContent { float: left; width: 610px;}
+.aboutFace, .about .title, .about_text { float: left; text-align: left;}
+
+.title {  margin-bottom: 28px;}
+.about_text { margin-bottom: 40px;}
+.about_text a { display: inline; color: #ead353; text-decoration: underline; }
+
+.aboutDELNOM { margin-top: 30px; }
+
+.tgl_btn { margin-left: 300px;}
+}
+
+.footer {
+	padding: 20px 0;
+	font-size: 14px;
+	color: #666;
+
+}
